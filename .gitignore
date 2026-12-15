@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.static-project/
+*.tsbuildinfo
+.env*
+!.env.example
+.sites-runtime/
+.sites-checkout*/

@@ -1,0 +1,18 @@
+export const contact = {
+  first: "Prénom",
+  last: "Nom",
+  email: "Adresse e-mail",
+  subject: "Objet",
+  message: "Message",
+  subjects: ["Renseignement", "RCCM", "Dossier en cours", "Autre"] as const,
+  send: "Transmettre ma demande",
+  sending: "Envoi en cours…",
+  draft: "Préparer mon courriel",
+  hint: "Ce formulaire ouvre votre messagerie avec un brouillon à envoyer au tribunal.",
+  opened: "Le brouillon est prêt. Envoyez-le depuis votre messagerie.",
+  success: "Votre demande a été transmise au tribunal.",
+  dev: "Demande reçue en mode développement. Aucun courriel envoyé.",
+  invalid: "Vérifiez les champs obligatoires et votre adresse e-mail.",
+  error: "L’envoi a échoué. Réessayez ou contactez le tribunal par courriel.",
+  rate: "Trop de demandes. Veuillez réessayer dans quinze minutes.",
+};

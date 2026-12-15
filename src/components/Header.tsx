@@ -91,16 +91,28 @@ export function Header() {
               {n.label}
             </Link>
           ))}
-          <a
-            className="portal"
-            href={site.portal}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={labels.requests}
-          >
-            <UserRound size={17} />
-            {labels.space}
-          </a>
+          {site.portalOpen ? (
+            <a
+              className="portal"
+              href={site.portal}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={labels.requests}
+            >
+              <UserRound size={17} />
+              {labels.space}
+            </a>
+          ) : (
+            <Link
+              className="portal"
+              href={site.portalSoon}
+              onClick={() => setOpen(false)}
+              title={labels.soon}
+            >
+              <UserRound size={17} />
+              {labels.space}
+            </Link>
+          )}
         </nav>
       </div>
       <div className="mali-stripe" aria-hidden="true" />

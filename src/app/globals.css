@@ -882,6 +882,46 @@ footer {
   display: inline-flex;
   margin-top: 20px;
 }
+.soon {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 720px;
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--pale);
+}
+.soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fbe9bd;
+  color: #6b4a10;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.soon h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+}
+.soon p {
+  color: #445466;
+  max-width: 60ch;
+}
+.soon .actions {
+  margin-top: 8px;
+}
+.soon .button.outline {
+  color: var(--blue);
+  border-color: #9fb3c8;
+  background: white;
+}
+.soon .button.outline:hover {
+  background: #e7f0f6;
+}
 @media (max-width: 1190px) {
   .wrap {
     width: 92%;

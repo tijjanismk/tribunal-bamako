@@ -28,7 +28,9 @@ export function Footer() {
           <nav aria-label="Navigation de pied de page" className="footer-nav">
             {nav.map(item => <Link key={item.href} href={item.href}><ChevronRight size={15} />{item.label}</Link>)}
           </nav>
-          <a className="footer-portal" href={site.portal} target="_blank" rel="noopener noreferrer">{labels.space} <ChevronRight size={16} /></a>
+          {site.portalOpen
+            ? <a className="footer-portal" href={site.portal} target="_blank" rel="noopener noreferrer">{labels.space} <ChevronRight size={16} /></a>
+            : <Link className="footer-portal" href={site.portalSoon}>{labels.space} <ChevronRight size={16} /></Link>}
         </section>
         <section>
           <h3>Horaires de dépôt</h3>

@@ -9,6 +9,10 @@ export const site = {
   address: "SE-103 33, Bamako, Mali",
   hours: "7 h 30 – 16 h 00",
   portal: "https://requetes.tcombamako.org",
+  // Passer à true à l’ouverture du portail : le bouton « Espace usagers »
+  // renverra alors vers l’adresse ci-dessus au lieu de la page d’attente.
+  portalOpen: false,
+  portalSoon: "/espace-usagers",
   api: "https://apimali.gov.ml/",
   credit: "Site réalisé avec Logineo",
   creditUrl: "https://logineo.com",
@@ -38,6 +42,10 @@ export const labels = {
   spaceText:
     "Formulez une requête ou suivez vos dossiers en cours depuis votre espace en ligne.",
   portal: "Accéder à mon espace",
+  soon: "Bientôt disponible",
+  soonTitle: "L’espace usagers ouvrira prochainement",
+  soonText:
+    "Ce service en ligne est en cours de préparation. D’ici là, adressez vos demandes au tribunal par le formulaire de contact ou au standard.",
   home: "Accueil",
   contents: "Sur cette page",
   notFound: "Page introuvable",

@@ -6,11 +6,12 @@ import { documents, pages, type Page } from "@/content/pages";
 import { rccmRates } from "@/content/tarifs";
 import { getPage, getAudiences } from "@/lib/content";
 import { PageHeader } from "@/components/PageHeader";
-import { TarifsTable } from "@/components/TarifsTable";
+import { TarifsCard } from "@/components/TarifsGroups";
 import { AudiencesList } from "@/components/AudiencesList";
 import { ContactForm } from "@/components/ContactForm";
 import { ServiceSections } from "@/components/ServiceSections";
 import { DocumentsAccordion } from "@/components/DocumentsAccordion";
+import { Toc } from "@/components/Toc";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -42,7 +43,10 @@ function Register() {
       </section>
       <section>
         <h2>{documents.rates}</h2>
-        <TarifsTable rows={rccmRates} />
+        <TarifsCard
+          rows={rccmRates}
+          columns={[labels.act, labels.tariff]}
+        />
         <a className="textlink" href={site.api}>
           {documents.api}
         </a>
@@ -100,14 +104,10 @@ export default async function Detail({ params }: Props) {
         className={"wrap detail " + (slug === "presentation" ? "with-toc" : "")}
       >
         {slug === "presentation" && (
-          <aside className="toc">
-            <h2>{labels.contents}</h2>
-            {p.sections.map((s) => (
-              <a key={s.id} href={"#" + s.id}>
-                {s.title}
-              </a>
-            ))}
-          </aside>
+          <Toc
+            title={labels.contents}
+            sections={p.sections.map((s) => ({ id: s.id, title: s.title }))}
+          />
         )}
         <div className="article">
           {slug === "services" && <ServiceSections sections={p.sections} />}

@@ -9,7 +9,7 @@ export const site = {
   address: "SE-103 33, Bamako, Mali",
   hours: "7 h 30 – 16 h 00",
   portal: "https://requetes.tcombamako.org",
-  api: "https://www.apimali.gov.ml/",
+  api: "https://apimali.gov.ml/",
   credit: "Site réalisé avec Logineo",
   creditUrl: "https://logineo.com",
   logoAlt: "Logo du Tribunal de Commerce de Bamako",

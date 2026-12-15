@@ -8,8 +8,8 @@ import {
   ReceiptText,
 } from "lucide-react";
 import { site, home, labels } from "@/content/site";
-import { getTarifs } from "@/lib/content";
-import { TarifsTable } from "@/components/TarifsTable";
+import { getTarifGroups } from "@/lib/content";
+import { TarifsGroups } from "@/components/TarifsGroups";
 import { LatestNews } from "@/components/News";
 import { HeroCarousel } from "@/components/HeroCarousel";
 const icons = [BookOpen, CalendarDays, Files];
@@ -79,7 +79,7 @@ export default function Home() {
                 <p>{labels.tariffIntro}</p>
               </div>
             </div>
-            <TarifsTable rows={getTarifs()} />
+            <TarifsGroups groups={getTarifGroups()} />
           </div>
         </div>
       </section>

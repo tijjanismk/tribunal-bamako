@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { ScrollEffects } from "@/components/ScrollEffects";
 import { site, home, labels } from "@/content/site";
 import "./globals.css";
 import "./news.css";
+import "./effects.css";
 const sans = localFont({
   src: "../fonts/Roboto.woff2",
   weight: "400 700",
@@ -24,7 +26,6 @@ export const metadata: Metadata = {
     template: "%s – " + site.name,
   },
   description: home.intro,
-  icons: { icon: "/images/logo.png" },
   openGraph: {
     type: "website",
     locale: "fr_ML",
@@ -58,6 +59,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Header />
         <main id="contenu">{children}</main>
         <Footer />
+        <ScrollEffects />
       </body>
     </html>
   );

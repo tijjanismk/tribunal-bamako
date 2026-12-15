@@ -1,0 +1,245 @@
+/*
+  Effets d’interaction du site : appui, survol, apparition au défilement.
+  Durées courtes et faible amplitude. Les déplacements sont réservés aux
+  visiteurs qui n’ont pas demandé à réduire les animations.
+*/
+:root {
+  --fx:
+    scale 120ms ease, translate 200ms ease, background-color 160ms ease,
+    border-color 160ms ease, color 160ms ease, box-shadow 200ms ease,
+    opacity 120ms ease;
+}
+
+/* Transitions communes aux éléments cliquables */
+button,
+.button,
+.portal,
+.quick-card,
+.news-item,
+.footer-story,
+.carousel-arrows button,
+.carousel-dots button,
+.news-tabs button,
+.document-panel h3 button,
+.toc a,
+nav > a,
+.textlink,
+.footer-grid a {
+  transition: var(--fx);
+}
+.news-item h3 {
+  transition: color 160ms ease;
+}
+.card-link svg,
+.fee-link svg,
+.footer-portal svg,
+.tile-icon,
+.story-pic img {
+  transition:
+    translate 180ms ease,
+    scale 300ms ease;
+}
+
+/* Appui : retour visuel immédiat, utile surtout au doigt */
+a:not(.button, .portal, .quick-card, .news-item, .footer-story, .brand):active {
+  opacity: 0.65;
+}
+.light:active {
+  background: #d5e3ed;
+}
+.glass:active {
+  background: #33607f;
+}
+.portal:active,
+.blue:active:not(:disabled) {
+  background: #05234c;
+}
+.quick-card:active {
+  border-color: var(--blue);
+  background: #f6f9fc;
+}
+.news-item:active h3 {
+  color: var(--blue);
+}
+.document-panel h3 button:active {
+  background: #0a1f33;
+}
+.carousel-arrows button:active:not(:disabled) {
+  background: #ffffff38;
+}
+.news-tabs button[aria-pressed="false"]:active {
+  background: #dfe8f0;
+}
+.toc a:active {
+  background: #dbe7f3;
+}
+.service-block:active {
+  border-color: #8ca5b8;
+  background: #fbfcfe;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button:active:not(:disabled),
+  .button:active,
+  .portal:active {
+    scale: 0.96;
+  }
+  .document-panel h3 button:active:not(:disabled) {
+    scale: 1;
+  }
+  .quick-card:active,
+  .news-item:active,
+  .footer-story:active {
+    scale: 0.985;
+  }
+  .service-block:active {
+    scale: 0.995;
+  }
+}
+
+/* Survol : uniquement avec une souris, pour éviter l’état collé au doigt */
+@media (hover: hover) {
+  .service-block:hover {
+    border-color: #8ca5b8;
+    box-shadow: 0 8px 22px #17374f12;
+  }
+  .toc a:hover {
+    text-decoration: none;
+    background: #e5eef7;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .quick-card:hover {
+    translate: 0 -2px;
+  }
+  .quick-card:active {
+    translate: 0 0;
+  }
+  .quick-card:hover .tile-icon {
+    scale: 1.06;
+  }
+  .quick-card:hover .card-link svg,
+  .fee-link:hover svg,
+  .footer-portal:hover svg {
+    translate: 3px 0;
+  }
+  .news-item:hover .story-pic img {
+    scale: 1.03;
+  }
+  .service-block:hover {
+    translate: 0 -3px;
+  }
+  .service-block:active {
+    translate: 0 0;
+  }
+}
+.service-block {
+  transition: var(--fx);
+}
+
+/* Accordéon : ouverture et fermeture progressives */
+.document-region {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 260ms ease,
+    visibility 260ms;
+}
+.document-region[data-open="false"] {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+.document-region > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Sommaire : la rubrique en cours de lecture est mise en évidence */
+.toc h2 {
+  margin-bottom: 12px;
+}
+@media (min-width: 1001px) {
+  .with-toc {
+    grid-template-columns: 280px 1fr;
+  }
+}
+.toc a {
+  margin: 0 -10px 0 0;
+  padding: 7px 10px;
+  border-left: 2px solid #cfdbe5;
+}
+.toc a[aria-current] {
+  border-left-color: var(--blue);
+  background: #e5eef7;
+  color: var(--navy);
+  font-weight: 650;
+}
+
+/* Repère : le titre visé depuis le sommaire s’illumine brièvement */
+@keyframes repere {
+  from {
+    background-color: #fbe9bd;
+    box-shadow: 0 0 0 8px #fbe9bd;
+  }
+  to {
+    background-color: transparent;
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .article h2.flash {
+    border-radius: 3px;
+    animation: repere 1.6s ease-out;
+  }
+}
+
+/*
+  Apparition au défilement. ScrollEffects pose will-reveal sur les blocs
+  situés sous l’écran, puis is-visible à leur entrée ; les deux classes sont
+  retirées une fois l’effet terminé. Sans JavaScript, tout reste visible.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .will-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 500ms ease,
+      transform 500ms ease;
+  }
+  .will-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  /* Services : les puces arrivent l’une après l’autre, au chargement… */
+  .service-block .bullets li {
+    animation: entree-puce 400ms ease backwards;
+    animation-delay: calc(var(--i, 0) * 80ms + 150ms);
+  }
+  /* … puis à l’entrée à l’écran pour les blocs situés plus bas */
+  .service-block.will-reveal .bullets li {
+    opacity: 0;
+    translate: -10px 0;
+  }
+  .service-block.will-reveal.is-visible .bullets li {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 400ms ease,
+      translate 400ms ease;
+    transition-delay: calc(var(--i, 0) * 80ms + 250ms);
+  }
+}
+@keyframes entree-puce {
+  from {
+    opacity: 0;
+    translate: -10px 0;
+  }
+}
+@media print {
+  .will-reveal,
+  .will-reveal .bullets li {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+  }
+}

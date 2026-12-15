@@ -563,53 +563,84 @@ header nav > a:not(.portal):is(:hover, :focus-visible, [aria-current])::after {
   color: var(--muted);
   margin-top: 8px;
 }
-.fees-panel .tarifs {
-  border: 0;
-  margin: 0;
+.fee-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding: 0 clamp(20px, 3vw, 34px) clamp(20px, 3vw, 34px);
 }
-.fees-panel .tarifs th,
-.fees-panel .tarifs td {
-  padding: 14px clamp(18px, 3vw, 34px);
+.fee-group {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
 }
-.fees-panel .tarifs thead {
+.fee-group h3,
+.fee-head {
+  padding: 13px 20px;
   background: var(--navy);
   color: white;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
-.fees-panel .tarifs td {
-  font-variant-numeric: tabular-nums;
+.fee-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 1rem;
+  letter-spacing: 0;
 }
-.fees-panel .tarifs tbody tr:last-child > * {
-  border-bottom: 0;
-}
-.tarifs {
-  width: 100%;
-  border-collapse: collapse;
-  background: white;
-  border: 1px solid var(--line);
+.article .fee-group {
   margin: 24px 0;
+  background: white;
 }
-.tarifs th,
-.tarifs td {
-  padding: 13px 18px;
-  text-align: left;
+.fee-group dl {
+  margin: 0;
+}
+.fee-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(60%);
+  align-items: baseline;
+  column-gap: 24px;
+  padding: 13px 20px;
   border-bottom: 1px solid var(--line);
 }
-.tarifs tbody th {
-  font-weight: 400;
+.fee-row:last-child {
+  border-bottom: 0;
 }
-.tarifs tr > :last-child {
+.fee-row dd {
+  margin: 0;
   text-align: right;
 }
-.tarifs td {
+.fee-amount {
+  display: block;
   font-weight: 600;
   color: var(--navy);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-.tarifs thead {
-  background: #e5edf4;
-  color: var(--navy);
+.fee-note {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--muted);
 }
-.tarifs tbody tr:nth-child(even) {
-  background: #f8fafb;
+.fee-link {
+  margin-top: auto;
+  padding: 13px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--pale);
+}
+.fee-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 860px) {
+  .fee-groups {
+    grid-template-columns: 1fr;
+  }
 }
 footer {
   background: var(--navy);
@@ -922,6 +953,7 @@ footer {
   }
   .with-toc {
     grid-template-columns: 1fr;
+    row-gap: 0;
   }
   .toc {
     position: static;
@@ -935,11 +967,17 @@ footer {
   }
 }
 @media (max-width: 680px) {
-  .fees-panel .tarifs tbody th {
-    padding: 12px 18px 0;
+  .fee-groups {
+    gap: 16px;
   }
-  .fees-panel .tarifs td {
-    padding: 2px 18px 12px;
+  .fee-group h3,
+  .fee-head,
+  .fee-row,
+  .fee-link {
+    padding-inline: 16px;
+  }
+  .fee-row {
+    column-gap: 16px;
   }
   .wrap {
     width: 90%;
@@ -1024,32 +1062,6 @@ footer {
     grid-template-columns: 1fr;
     gap: 14px;
   }
-  .tarifs,
-  .tarifs tbody,
-  .tarifs tr,
-  .tarifs th,
-  .tarifs td {
-    display: block;
-  }
-  .tarifs thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .tarifs tbody th,
-  .tarifs td {
-    border: 0;
-    padding: 8px 14px 0;
-  }
-  .tarifs tr > :last-child {
-    text-align: left;
-    padding: 1px 14px 9px;
-  }
-  .tarifs tbody tr {
-    border-bottom: 1px solid var(--line);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -1078,12 +1090,14 @@ footer {
   padding: 16px 20px;
   text-align: left;
   font: 600 1.05rem var(--sans), Arial, sans-serif;
-  color: var(--navy);
-  background: var(--pale);
+  color: white;
+  background: var(--navy);
 }
-.document-panel button[aria-expanded="true"] {
-  background: #e5f1fd;
-  color: var(--blue);
+.document-panel h3 button:hover {
+  background: #173a5b;
+}
+.document-panel h3 button:focus-visible {
+  outline-offset: -5px;
 }
 .document-chevron {
   margin-left: auto;
@@ -1137,7 +1151,7 @@ footer {
 .service-visual {
   display: grid;
   place-items: center;
-  min-height: 180px;
+  width: 100%;
   aspect-ratio: 1.6;
   border-radius: 10px;
   color: #276097;
@@ -1166,17 +1180,6 @@ footer {
 }
 .service-block:hover .service-visual svg {
   scale: 1.06;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .service-block.will-reveal {
-    opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 500ms ease, transform 500ms ease;
-  }
-  .service-block.will-reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 @media (max-width: 680px) {
   .article .service-block {

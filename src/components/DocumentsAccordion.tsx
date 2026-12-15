@@ -31,12 +31,12 @@ export function DocumentsAccordion() {
                 <ChevronDown className="document-chevron" size={20} aria-hidden="true" />
               </button>
             </h3>
-            <div id={id} role="region" aria-labelledby={id + "-trigger"} hidden={!expanded}>
-              <ul>
+            <div className="document-region" id={id} role="region" aria-labelledby={id + "-trigger"} data-open={expanded}>
+              <div><ul>
                 {group.items.map(item => (
                   <li key={item}><span className="document-item"><span className="document-check" aria-hidden="true"><Check size={14} strokeWidth={3} /></span>{item}</span></li>
                 ))}
-              </ul>
+              </ul></div>
             </div>
           </div>
         );

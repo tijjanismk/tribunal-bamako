@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { Scale, ClipboardList, FolderDown } from "lucide-react";
 import type { Section } from "@/content/pages";
 
@@ -9,29 +9,7 @@ const icons = { competences: Scale, procedures: ClipboardList, depot: FolderDown
 export function ServiceSections({ sections }: { sections: Section[] }) {
   const container = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const blocks = container.current?.querySelectorAll<HTMLElement>(".service-block");
-    if (!blocks || !("IntersectionObserver" in window) ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    blocks.forEach(block => {
-      if (block.getBoundingClientRect().top > window.innerHeight) {
-        block.classList.add("will-reveal");
-        observer.observe(block);
-      }
-    });
-    return () => observer.disconnect();
-  }, []);
-
+  // L’apparition des blocs au défilement est gérée par ScrollEffects.
   useEffect(() => {
     const visuals = container.current?.querySelectorAll<HTMLElement>(".service-visual");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -78,7 +56,7 @@ export function ServiceSections({ sections }: { sections: Section[] }) {
             <div className="service-copy">
               <h2>{section.title}</h2>
               {section.paragraphs?.map(text => <p key={text}>{text}</p>)}
-              {section.items && <ul className="bullets">{section.items.map(item => <li key={item}>{item}</li>)}</ul>}
+              {section.items && <ul className="bullets">{section.items.map((item, index) => <li key={item} style={{ "--i": index } as CSSProperties}>{item}</li>)}</ul>}
             </div>
             <div className="service-visual" aria-hidden="true"><Icon strokeWidth={1.35} /></div>
           </section>

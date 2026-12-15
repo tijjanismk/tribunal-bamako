@@ -964,9 +964,48 @@ footer {
 .empty p {
   margin-inline: auto;
 }
-.empty .button {
+.calendar-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 18px 20px;
+  border: 1px solid #c5d6e8;
+  border-left: 4px solid var(--blue);
+  border-radius: 8px;
+  background: #eaf1f8;
+}
+.calendar-note > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--blue);
+}
+.calendar-note strong {
+  display: block;
+  color: var(--navy);
+  font-size: 1.05rem;
+}
+.calendar .calendar-note p {
+  margin: 4px 0 0;
+  max-width: 75ch;
+  color: #334556;
+}
+.calendar-note-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 12px;
+}
+.calendar-note-links a {
   display: inline-flex;
-  margin-top: 18px;
+  align-items: center;
+  gap: 7px;
+  color: var(--blue);
+  font-weight: 650;
+}
+.calendar-note-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .calendar .notice {
   display: flex;

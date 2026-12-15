@@ -18,7 +18,7 @@ Ouvrir [l’aperçu local](http://localhost:3000). Le contrôle ESLint s’exéc
 - `src/content/site.ts` contient les coordonnées, la navigation et les textes de l’accueil.
 - `src/content/pages.ts` regroupe les rubriques de présentation, les compétences, les procédures et les justificatifs RCCM.
 - `src/content/tarifs.ts` contient les montants, regroupés en familles dans `tarifGroups` pour l’accueil. La page RCCM et le bloc RCCM de l’accueil partagent les tarifs d’immatriculation `rccmRates`.
-- Dans `src/content/audiences.ts`, ajouter les audiences confirmées au tableau `audiences`, avec la date au format AAAA-MM-JJ et l’heure au format HH:MM. Les six exemples de démonstration s’affichent uniquement lorsque le visiteur active cette option.
+- Dans `src/content/audiences.ts`, ajouter les audiences confirmées au tableau `audiences`, avec la date au format AAAA-MM-JJ et l’heure au format HH:MM. Les six exemples de démonstration s’affichent uniquement lorsque le visiteur active cette option. Tant que ce tableau est vide, la page Audiences affiche une note invitant à se renseigner auprès du greffe ; elle disparaît dès qu’une audience y est ajoutée.
 - Dans `src/content/site.ts`, `portalOpen` vaut `false` tant que l’Espace usagers n’est pas ouvert : le bouton mène alors à la page d’attente `/espace-usagers`. Le passer à `true` rétablit le lien vers l’adresse `portal`.
 - Les photos et le logo proviennent du site initial. Les pictogrammes de navigation sont fournis par Lucide.
 

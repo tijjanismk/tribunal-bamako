@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { CalendarDays, Info } from "lucide-react";
-import { labels } from "@/content/site";
+import { CalendarDays, Info, Mail, Phone } from "lucide-react";
+import { labels, site } from "@/content/site";
 import { type Audience, exemples, calendar as t } from "@/content/audiences";
 export function AudiencesList({ rows }: { rows: Audience[] }) {
   const [demo, setDemo] = useState(false),
@@ -24,6 +24,25 @@ export function AudiencesList({ rows }: { rows: Audience[] }) {
   };
   return (
     <section className="calendar">
+      {!rows.length && (
+        <aside className="calendar-note" role="note">
+          <Info size={22} aria-hidden />
+          <div>
+            <strong>{t.noteTitle}</strong>
+            <p>{t.note}</p>
+            <div className="calendar-note-links">
+              <a href={site.tel}>
+                <Phone size={16} aria-hidden />
+                {site.phone}
+              </a>
+              <Link href="/contact">
+                <Mail size={16} aria-hidden />
+                {labels.contact}
+              </Link>
+            </div>
+          </div>
+        </aside>
+      )}
       <div className="filters">
         <label>
           {t.filter}
@@ -56,9 +75,6 @@ export function AudiencesList({ rows }: { rows: Audience[] }) {
             <CalendarDays />
             <h2>{t.empty}</h2>
             <p>{t.explain}</p>
-            <Link className="button blue" href="/contact">
-              {labels.contact}
-            </Link>
           </div>
         ) : (
           <div className="schedule-list">

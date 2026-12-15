@@ -58,6 +58,9 @@ export const calendar = {
   past: "Inclure les audiences passées",
   demo: "Afficher le calendrier de démonstration",
   warning: "Démonstration · Audiences fictives",
+  // Note affichée tant que le tableau audiences ci-dessus est vide.
+  noteTitle: "Calendrier en cours de mise en ligne",
+  note: "Le tribunal tient ses audiences, mais leur calendrier n’est pas encore publié sur ce site. Pour connaître la date et l’heure d’une audience, renseignez-vous auprès du greffe.",
   one: "audience",
   many: "audiences",
   empty: "Aucune audience programmée",

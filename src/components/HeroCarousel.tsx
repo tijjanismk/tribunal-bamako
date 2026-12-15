@@ -7,15 +7,13 @@ import { ArrowLeft, ArrowRight, Pause, Play, Landmark, BriefcaseBusiness, MapPin
 import { home, site } from "@/content/site";
 
 const slides = [
-  { src: "/images/banner/justice.webp", title: "Justice et République du Mali", alt: "Balance de justice, livre et marteau devant le drapeau du Mali" },
-  { src: "/images/banner/djenne.webp", title: "Grande Mosquée de Djenné", alt: "Architecture en terre de la Grande Mosquée de Djenné" },
-  { src: "/images/banner/monument.webp", title: "Patrimoine de Bamako", alt: "Monument de Bamako et drapeau du Mali" },
-  { src: "/images/banner/toguna.webp", title: "Toguna, patrimoine du Mali", alt: "Toguna traditionnel en terre et en bois dans un village malien" },
-  { src: "/images/banner/paysage.webp", title: "Paysages du Mali", alt: "Formations rocheuses et paysage sahélien" },
-  { src: "/images/banner/segou.webp", title: "Patrimoine de Ségou", alt: "Architecture traditionnelle en terre à Ségou" },
-  { src: "/images/bamako_city_6516521.jpg", title: home.caption, alt: site.photoAlt },
+  { src: "/images/cour/entree.webp", title: "Entrée du Tribunal de Commerce", alt: "Portail d’entrée du Tribunal de Commerce de Bamako" },
+  { src: "/images/cour/cour.webp", title: "Cour du tribunal", alt: "Bâtiment du tribunal et drapeau du Mali dans la cour" },
+  { src: "/images/cour/facade.webp", title: "Façade du tribunal", alt: "Façade des locaux du tribunal" },
+  { src: "/images/cour/parking.webp", title: "Cour et stationnement", alt: "Cour et espace de stationnement des locaux judiciaires" },
 ];
 const motionQuery = "(prefers-reduced-motion: reduce)";
+const slideDuration = 6000;
 function subscribeMotion(callback: () => void) {
   const media = window.matchMedia(motionQuery);
   media.addEventListener("change", callback);
@@ -39,7 +37,7 @@ export function HeroCarousel() {
     let timer: ReturnType<typeof setInterval> | undefined;
     function syncTimer() {
       clearInterval(timer);
-      if (!document.hidden) timer = setInterval(() => setActive(value => (value + 1) % slides.length), 6500);
+      if (!document.hidden) timer = setInterval(() => setActive(value => (value + 1) % slides.length), slideDuration);
     }
     syncTimer();
     document.addEventListener("visibilitychange", syncTimer);
@@ -56,6 +54,16 @@ export function HeroCarousel() {
       onFocusCapture={event => {
         if (!(event.target as HTMLElement).closest("[data-playback]")) setPaused(true);
       }}>
+      <div className="carousel-stage" aria-live={playing ? "off" : "polite"}>
+        {slides.map((slide, index) => (
+          <div key={slide.src} className={"carousel-slide" + (active === index ? " is-active" : "")}
+            aria-hidden={active !== index} role="group" aria-roledescription="diapositive"
+            aria-label={`${index + 1} sur ${slides.length} — ${slide.title}`}>
+            <Image fill src={slide.src} alt={slide.alt} sizes="100vw"
+              preload={index === 0} loading={index === 0 ? undefined : "lazy"} className="carousel-photo" />
+          </div>
+        ))}
+      </div>
       <div className="wrap carousel-layout">
         <div className="hero-copy">
           <div className="republic"><i className="flag" aria-hidden />{site.republic}</div>
@@ -67,17 +75,6 @@ export function HeroCarousel() {
           </div>
         </div>
         <div className="carousel-gallery">
-          <div className="carousel-stage" aria-live={playing ? "off" : "polite"}>
-            {slides.map((slide, index) => (
-              <div key={slide.src} className={"carousel-slide" + (active === index ? " is-active" : "")}
-                aria-hidden={active !== index} role="group" aria-roledescription="diapositive"
-                aria-label={`${index + 1} sur ${slides.length} — ${slide.title}`}>
-                <Image fill src={slide.src} alt={slide.alt} sizes="(max-width: 900px) 90vw, 55vw"
-                  preload={index === 0} loading={index === 0 ? undefined : "lazy"}
-                  className="carousel-photo" />
-              </div>
-            ))}
-          </div>
           <div className="carousel-toolbar">
             <div className="carousel-caption"><MapPin size={15} aria-hidden /><span>{slides[active].title}</span></div>
             <div className="carousel-arrows">

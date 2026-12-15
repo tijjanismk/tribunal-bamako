@@ -225,27 +225,16 @@ header nav > a:not(.portal):is(:hover, :focus-visible, [aria-current])::after {
   background: #173e56;
 }
 .hero-carousel {
-  background: radial-gradient(ellipse at top right, #234e6c, #102c46 65%);
-}
-.carousel-layout {
-  display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: clamp(28px, 4vw, 60px);
-  padding-block: 48px 38px;
-  min-height: 490px;
-}
-.hero-carousel h1 {
-  font-size: clamp(2.4rem, 3.5vw, 3.6rem);
-}
-.carousel-gallery { min-width: 0; }
-.carousel-stage {
-  position: relative;
-  aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 10px;
-  background: #0d2338;
-  box-shadow: 0 18px 48px #06172655;
+  background: #102c46;
+  min-height: clamp(460px, 40vw, 620px);
+  display: flex;
+  align-items: stretch;
+}
+.hero-carousel .carousel-stage {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
 }
 .carousel-slide {
   position: absolute;
@@ -255,22 +244,39 @@ header nav > a:not(.portal):is(:hover, :focus-visible, [aria-current])::after {
   transition: opacity 800ms ease, visibility 800ms;
 }
 .carousel-slide.is-active { opacity: 1; visibility: visible; }
-.carousel-photo { object-fit: contain; }
-.carousel-toolbar {
+.carousel-photo { object-fit: cover; object-position: center 48%; }
+.hero-carousel .hero-copy {
+  text-shadow: 0 1px 3px #071d33, 0 2px 12px #071d33b3;
+}
+.hero-carousel .hero-copy .button { text-shadow: none; }
+.carousel-layout {
+  position: relative;
+  min-height: inherit;
+  display: flex;
+  align-items: center;
+  padding-block: 48px 88px;
+}
+.hero-carousel .hero-copy { max-width: 650px; }
+.carousel-gallery {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 14px;
 }
+.carousel-toolbar { display: contents; }
 .carousel-caption {
   display: flex;
   align-items: center;
   gap: 7px;
   font-size: .8rem;
-  color: #e3edf5;
+  color: white;
+  text-shadow: 0 1px 5px #000;
 }
-.carousel-caption svg { flex-shrink: 0; color: #8ec7f2; }
+.carousel-caption svg { flex-shrink: 0; color: #a9d6f5; }
 .carousel-arrows { display: flex; gap: 7px; }
 .carousel-arrows button {
   display: grid;
@@ -278,37 +284,28 @@ header nav > a:not(.portal):is(:hover, :focus-visible, [aria-current])::after {
   width: 40px;
   height: 40px;
   flex-shrink: 0;
-  border: 1px solid #ffffff45;
+  border: 1px solid #ffffff75;
   border-radius: 50%;
   color: white;
-  background: #ffffff0b;
-  transition: background 180ms, border-color 180ms;
+  background: #102c4677;
+  transition: background 180ms;
 }
-.carousel-arrows button:hover { background: #ffffff20; border-color: #8ec7f2; }
+.carousel-arrows button:hover { background: #234e6c; }
 .carousel-arrows button:disabled { opacity: .45; cursor: default; }
 .hero-carousel button:focus-visible { outline-color: #8ec7f2; }
 .carousel-dots { display: flex; justify-content: center; gap: 3px; }
-.carousel-dots button { width: 30px; height: 30px; display: grid; place-items: center; }
-.carousel-dots span {
-  display: block;
-  width: 7px;
-  height: 7px;
-  border-radius: 8px;
-  background: #ffffff55;
-  transition: width 250ms, background 250ms;
-}
-.carousel-dots [aria-current] span { width: 24px; background: #8ec7f2; }
-@media (max-width: 900px) {
-  .carousel-layout { grid-template-columns: 1fr; gap: 22px; padding-block: 26px 36px; }
-  .carousel-gallery { grid-row: 1; }
-  .hero-carousel .hero-copy { max-width: 650px; }
-  .carousel-stage { max-height: 400px; }
-}
-@media (max-width: 480px) {
-  .carousel-layout { padding-top: 20px; }
+.carousel-dots button { width: 30px; height: 36px; display: grid; place-items: center; }
+.carousel-dots span { display: block; width: 8px; height: 8px; border-radius: 8px; background: #ffffff85; transition: width 250ms, background 250ms; }
+.carousel-dots [aria-current] span { width: 24px; background: #a9d6f5; }
+@media (max-width: 680px) {
+  .hero-carousel { min-height: 440px; }
+  .hero-carousel .carousel-layout { align-items: flex-end; padding-block: 100px 100px; }
+  .carousel-gallery { bottom: 12px; flex-wrap: wrap; gap: 3px 8px; }
   .carousel-caption { font-size: .72rem; }
   .carousel-arrows { gap: 4px; }
-  .carousel-arrows button { width: 36px; height: 36px; }
+  .carousel-arrows button { width: 34px; height: 34px; }
+  .carousel-dots { order: 3; width: 100%; }
+  .carousel-dots button { height: 24px; }
 }
 .hero-photo {
   object-fit: cover;
@@ -399,7 +396,9 @@ header nav > a:not(.portal):is(:hover, :focus-visible, [aria-current])::after {
   background: #17354c9c;
 }
 .glass:hover {
-  background: #284e6a;
+  background: #071d33;
+  border-color: #a9d6f5;
+  color: white;
 }
 .caption {
   position: absolute;

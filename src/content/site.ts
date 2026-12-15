@@ -63,6 +63,10 @@ export const labels = {
   tariffTitle: "Frais des actes délivrés par le Tribunal",
   tariffIntro: "Consultez les montants des actes et certificats délivrés par le greffe, en francs CFA.",
   contactForm: "Écrire au tribunal",
+  coordinates: "Coordonnées",
+  required: "* Champs obligatoires",
+  openMap: "Agrandir la carte",
+  mapLink: "https://www.openstreetmap.org/#map=13/12.6360/-8.0030",
 };
 export const home = {
   title: ["Tribunal de Commerce", "de Bamako"],

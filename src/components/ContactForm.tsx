@@ -5,7 +5,8 @@ import { site, labels } from "@/content/site";
 import { contactSchema } from "@/lib/contact";
 export function ContactForm() {
   const [busy, setBusy] = useState(false),
-    [status, setStatus] = useState("");
+    [status, setStatus] = useState(""),
+    [ok, setOk] = useState(false);
   const endpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
   const localDraft = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" && !endpoint;
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -15,6 +16,7 @@ export function ContactForm() {
       Object.fromEntries(new FormData(form)),
     );
     if (!parsed.success) {
+      setOk(false);
       setStatus(t.invalid);
       return;
     }
@@ -29,6 +31,7 @@ export function ContactForm() {
         encodeURIComponent(
           d.first + " " + d.last + "\n" + d.email + "\n\n" + d.message,
         );
+      setOk(true);
       setStatus(t.opened);
       return;
     }
@@ -41,9 +44,11 @@ export function ContactForm() {
         body: JSON.stringify(d),
       });
       const result = await res.json();
+      setOk(res.ok);
       setStatus(result.message || t.error);
       if (res.ok) form.reset();
     } catch {
+      setOk(false);
       setStatus(t.error);
     } finally {
       setBusy(false);
@@ -52,6 +57,7 @@ export function ContactForm() {
   return (
     <form className="contact-form" onSubmit={submit}>
       <h2>{labels.contactForm}</h2>
+      <p className="form-required">{labels.required}</p>
       {localDraft && <p>{t.hint}</p>}
       <div className="form-pair">
         {(["first", "last"] as const).map((k) => (
@@ -99,7 +105,9 @@ export function ContactForm() {
       <button className="button blue" disabled={busy}>
         {busy ? t.sending : localDraft ? t.draft : t.send}
       </button>
-      <div role="status">{status}</div>
+      <div role="status" className={"form-status " + (ok ? "ok" : "error")}>
+        {status}
+      </div>
     </form>
   );
 }

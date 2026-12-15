@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
-import { CalendarDays } from "lucide-react";
+import Link from "next/link";
+import { CalendarDays, Info } from "lucide-react";
+import { labels } from "@/content/site";
 import { type Audience, exemples, calendar as t } from "@/content/audiences";
 export function AudiencesList({ rows }: { rows: Audience[] }) {
   const [demo, setDemo] = useState(false),
@@ -11,6 +13,15 @@ export function AudiencesList({ rows }: { rows: Audience[] }) {
   const selected = data
     .filter((x) => (past || x.date >= today) && (!room || x.chambre === room))
     .sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure));
+  const count = (n: number) => n + " " + (n > 1 ? t.many : t.one);
+  const day = new Intl.DateTimeFormat("fr-FR", {
+    dateStyle: "full",
+    timeZone: "Africa/Bamako",
+  });
+  const title = (date: string) => {
+    const text = day.format(new Date(date + "T12:00:00Z"));
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  };
   return (
     <section className="calendar">
       <div className="filters">
@@ -31,40 +42,51 @@ export function AudiencesList({ rows }: { rows: Audience[] }) {
           />
           {t.past}
         </label>
+        <p className="filters-count">{count(selected.length)}</p>
       </div>
       <div aria-live="polite">
-        {demo && <p className="notice">{t.warning}</p>}
+        {demo && (
+          <p className="notice">
+            <Info size={18} aria-hidden />
+            {t.warning}
+          </p>
+        )}
         {!selected.length ? (
           <div className="empty">
             <CalendarDays />
             <h2>{t.empty}</h2>
             <p>{t.explain}</p>
+            <Link className="button blue" href="/contact">
+              {labels.contact}
+            </Link>
           </div>
         ) : (
-          Array.from(new Set(selected.map((x) => x.date))).map((date) => (
-            <section key={date} className="schedule">
-              <h2>
-                {new Intl.DateTimeFormat("fr-FR", {
-                  dateStyle: "full",
-                  timeZone: "Africa/Bamako",
-                }).format(new Date(date + "T12:00:00Z"))}
-              </h2>
-              {selected
-                .filter((x) => x.date === date)
-                .map((x, i) => (
-                  <div key={i}>
-                    <b>{x.heure}</b>
-                    <span>
-                      {x.nature}
-                      <small>
-                        {x.chambre} · {x.salle}
-                      </small>
-                      {x.observations}
-                    </span>
-                  </div>
-                ))}
-            </section>
-          ))
+          <div className="schedule-list">
+            {Array.from(new Set(selected.map((x) => x.date))).map((date) => {
+              const rows = selected.filter((x) => x.date === date);
+              return (
+                <section key={date} className="schedule">
+                  <h2>
+                    <CalendarDays size={18} aria-hidden />
+                    {title(date)}
+                    <span className="schedule-count">{count(rows.length)}</span>
+                  </h2>
+                  {rows.map((x, i) => (
+                    <div key={i} className="schedule-row">
+                      <b>{x.heure}</b>
+                      <span>
+                        <strong>{x.nature}</strong>
+                        <small>
+                          {x.chambre} · {x.salle}
+                        </small>
+                        {x.observations && <em>{x.observations}</em>}
+                      </span>
+                    </div>
+                  ))}
+                </section>
+              );
+            })}
+          </div>
         )}
       </div>
       <label className="check">

@@ -17,15 +17,23 @@ Ouvrir [l’aperçu local](http://localhost:3000). Le contrôle ESLint s’exéc
 
 - `src/content/site.ts` contient les coordonnées, la navigation et les textes de l’accueil.
 - `src/content/pages.ts` regroupe les rubriques de présentation, les compétences, les procédures et les justificatifs RCCM.
-- `src/content/tarifs.ts` contient les montants. La page RCCM et le tableau de l’accueil partagent les tarifs d’immatriculation.
+- `src/content/tarifs.ts` contient les montants, regroupés en familles dans `tarifGroups` pour l’accueil. La page RCCM et le bloc RCCM de l’accueil partagent les tarifs d’immatriculation `rccmRates`.
 - Dans `src/content/audiences.ts`, ajouter les audiences confirmées au tableau `audiences`, avec la date au format AAAA-MM-JJ et l’heure au format HH:MM. Les six exemples de démonstration s’affichent uniquement lorsque le visiteur active cette option.
+- Dans `src/content/site.ts`, `portalOpen` vaut `false` tant que l’Espace usagers n’est pas ouvert : le bouton mène alors à la page d’attente `/espace-usagers`. Le passer à `true` rétablit le lien vers l’adresse `portal`.
 - Les photos et le logo proviennent du site initial. Les pictogrammes de navigation sont fournis par Lucide.
 
 Pour raccorder WordPress, les fonctions de lecture de `src/lib/content.ts` peuvent appeler l’API REST `/wp-json/wp/v2/` côté serveur. Convertir la réponse aux types du projet, ajouter une durée de revalidation et attendre les données dans les pages serveur. Les composants de présentation peuvent conserver leurs propriétés actuelles. Pour un export statique, reconstruire le site après chaque modification du contenu.
 
+## Effets et mise en page
+
+- `src/app/effects.css` regroupe les effets à l’appui et au survol, l’apparition des sections au défilement, l’animation des accordéons et le sommaire de la page Présentation. `ScrollEffects.tsx` déclenche les apparitions et `Toc.tsx` suit la rubrique en cours de lecture.
+- Les déplacements sont désactivés pour les visiteurs qui demandent à réduire les animations.
+- Les blocs à bandeau bleu marine (frais, tarifs RCCM, audiences par jour, coordonnées) partagent le même aspect. Vérifier toute nouvelle mise en page à 375, 700 et 1440 px de large.
+- Le favicon et les icônes sont les fichiers `favicon.ico`, `icon.png` et `apple-icon.png` de `src/app/`.
+
 ## Formulaire et déploiement
 
-Sur Vercel, importer ce répertoire comme projet Next.js, conserver la commande de build et renseigner les variables de `.env.example`. Pour un serveur Node classique, utiliser `npm run build` et `npm start` derrière le proxy HTTPS du domaine. Indiquer le domaine canonique dans `NEXT_PUBLIC_SITE_URL` avant la compilation.
+Le site est déployé sur Vercel à l’adresse https://tribunal-bamako.vercel.app, depuis la branche `main` : chaque poussée déclenche un nouveau déploiement. `NEXT_PUBLIC_SITE_URL` y est renseignée ; les variables SMTP de `.env.example` restent à saisir pour que le formulaire envoie les messages. Pour un autre projet Vercel, importer ce répertoire comme projet Next.js, conserver la commande de build et renseigner les variables de `.env.example`. Pour un serveur Node classique, utiliser `npm run build` et `npm start` derrière le proxy HTTPS du domaine. Indiquer le domaine canonique dans `NEXT_PUBLIC_SITE_URL` avant la compilation.
 
 Le formulaire valide les champs avec Zod. Le serveur envoie les messages par SMTP avec Nodemailer et utilise l’adresse du visiteur pour la réponse. Copier `.env.example` dans `.env.local` pour configurer le serveur SMTP, le port, les identifiants et le destinataire. En développement, si les identifiants manquent, le serveur consigne les messages de test dans le terminal. En production, une configuration incomplète produit une erreur explicite.
 

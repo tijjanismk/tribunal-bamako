@@ -59,7 +59,7 @@ function Contact() {
     <div className="contact-grid">
       <ContactForm />
       <aside className="address-box" id="localisation">
-        <h2>{labels.contact}</h2>
+        <h2>{labels.coordinates}</h2>
         {[
           { Icon: MapPin, label: labels.address, value: site.address },
           { Icon: Clock, label: labels.hours, value: site.hours },
@@ -77,19 +77,31 @@ function Contact() {
           },
         ].map(({ Icon, label, value, href }) => (
           <div className="address-row" key={label}>
-            <Icon size={20} />
+            <span className="address-icon">
+              <Icon size={19} aria-hidden />
+            </span>
             <div>
               <strong>{label}</strong>
               {href ? <a href={href}>{value}</a> : <span>{value}</span>}
             </div>
           </div>
         ))}
-        <iframe
-          src={labels.mapUrl}
-          title={labels.map}
-          loading="lazy"
-          referrerPolicy="no-referrer"
-        />
+        <div className="address-map">
+          <iframe
+            src={labels.mapUrl}
+            title={labels.map}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+          />
+          <a
+            className="textlink"
+            href={labels.mapLink}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {labels.openMap}
+          </a>
+        </div>
       </aside>
     </div>
   );

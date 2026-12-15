@@ -58,6 +58,8 @@ export const calendar = {
   past: "Inclure les audiences passées",
   demo: "Afficher le calendrier de démonstration",
   warning: "Démonstration · Audiences fictives",
+  one: "audience",
+  many: "audiences",
   empty: "Aucune audience programmée",
   explain: "Le greffe n’a publié aucune audience pour cette sélection.",
 };

@@ -105,15 +105,29 @@ export const pages = {
   rccm: {
     title: "Registre de commerce",
     introduction:
-      "Le Registre du commerce et du crédit mobilier (RCCM) recense les commerçants et les sociétés. Le greffe en assure la tenue sous la surveillance du président ou d’un juge délégué.",
+      "Le Registre du commerce et du crédit mobilier (RCCM) recense les personnes physiques et morales ayant la qualité de commerçant. Il permet également de contrôler la régularité des sociétés inscrites. Le greffe en assure la tenue sous la surveillance du président ou d’un juge délégué.",
     sections: [
       {
         id: "missions",
         title: "Les missions du registre",
         paragraphs: [
           "Le RCCM reçoit les immatriculations des personnes physiques commerçantes, des sociétés commerciales, des autres personnes morales assujetties et des succursales de sociétés étrangères exerçant sur le territoire de l’État partie.",
-          "Le greffe y inscrit les modifications de situation et de capacité juridique, les actes déposés, les nantissements, les privilèges du vendeur, du Trésor, des douanes et des institutions sociales, les réserves de propriété et les contrats de crédit-bail.",
-          "Un fichier national centralise les renseignements des registres. La Cour commune de justice et d’arbitrage tient le fichier régional.",
+          "Le greffe y inscrit les modifications de situation et de capacité juridique survenues depuis l’immatriculation. Il reçoit les actes dont le dépôt est prévu par l’Acte uniforme portant sur le droit commercial général et par l’Acte uniforme relatif au droit des sociétés commerciales et du groupement d’intérêt économique.",
+          "Un fichier national centralise les renseignements des registres. Le fichier régional, tenu auprès de la Cour commune de justice et d’arbitrage, centralise à son tour les renseignements de chaque fichier national.",
+        ],
+      },
+      {
+        id: "inscriptions",
+        title: "Les inscriptions au RCCM",
+        paragraphs: ["Le registre reçoit également les inscriptions relatives aux opérations suivantes :"],
+        items: [
+          "Nantissement des actions et des parts sociales.",
+          "Nantissement du fonds de commerce et privilège du vendeur de fonds de commerce.",
+          "Nantissement du matériel professionnel et des véhicules automobiles.",
+          "Nantissement des stocks.",
+          "Privilèges du Trésor, des douanes et des institutions sociales.",
+          "Réserve de propriété.",
+          "Contrats de crédit-bail.",
         ],
       },
     ],
@@ -135,7 +149,7 @@ export const documents = {
   title: "Les pièces à fournir",
   groups: [
     {
-      title: "Société",
+      title: "Société (personne morale)",
       items: [
         "Statuts établis par acte notarié",
         "Justificatif du versement du capital",
@@ -143,7 +157,7 @@ export const documents = {
       ],
     },
     {
-      title: "Personne physique",
+      title: "Commerçant (personne physique)",
       items: [
         "Demande motivée adressée au greffier en chef",
         "Casier judiciaire",

@@ -103,6 +103,7 @@ export function Header() {
           </a>
         </nav>
       </div>
+      <div className="mali-stripe" aria-hidden="true" />
     </header>
   );
 }

@@ -1,0 +1,42 @@
+{
+  "method": "ImageGen intégré",
+  "note": "Retouches et extensions générées par IA à partir des photos fournies. Les extensions sont illustratives et ne constituent pas une documentation exacte des lieux.",
+  "images": [
+    {
+      "id": "toguna",
+      "original": "toguna.jpeg",
+      "generated": "C:\\Users\\USER\\.codex\\generated_images\\01a276ae-9e48-78d3-b12b-9ca007b14c90\\exec-a5de2f86-9287-4d91-bc59-29c9d7f95a10.png",
+      "prompt": "Use case: precise-object-edit. Image fournie = cible à retoucher. Photo panoramique pour bannière institutionnelle, format paysage large 16:9. Toguna en terre et bois. Préserver exactement la structure, les personnes et leur posture. Compléter uniquement les abords coupés par une continuité plausible du terrain et du ciel. Améliorer netteté modérément, exposition, contraste naturel et lisibilité, réduire artefacts JPEG. Restitution photographique fidèle, sans HDR, sans sursaturation, sans texte ajouté ni logo. Garder les sujets entiers dans le cadre, aucune déformation. Élargir par outpainting les abords si nécessaire, ne pas recadrer en coupant le sujet."
+    },
+    {
+      "id": "djenne",
+      "original": "Great_Mosque_of_Djenné_1.jpg.jpeg",
+      "generated": "C:\\Users\\USER\\.codex\\generated_images\\01a276ae-9e48-78d3-b12b-9ca007b14c90\\exec-9ab48f68-6d3f-4c3f-a39d-ffcc45c8e3a7.png",
+      "prompt": "Use case: precise-object-edit. Image fournie = cible à retoucher. Photo panoramique pour bannière institutionnelle, format paysage large 16:9. Grande Mosquée de Djenné. Supprimer la large bande blanche du bas en reconstruisant la continuité du sol. Préserver exactement architecture, tours, personnes et perspective. Améliorer netteté modérément, exposition, contraste naturel et lisibilité, réduire artefacts JPEG. Restitution photographique fidèle, sans HDR, sans sursaturation, sans texte ajouté ni logo. Garder les sujets entiers dans le cadre, aucune déformation. Élargir par outpainting les abords si nécessaire, ne pas recadrer en coupant le sujet."
+    },
+    {
+      "id": "paysage",
+      "original": "images.jpeg",
+      "generated": "C:\\Users\\USER\\.codex\\generated_images\\01a276ae-9e48-78d3-b12b-9ca007b14c90\\exec-97a95dd5-66ec-4795-915f-93806ca81b61.png",
+      "prompt": "Use case: precise-object-edit. Image fournie = cible à retoucher. Photo panoramique pour bannière institutionnelle, format paysage large 16:9. Paysage rocheux malien. Préserver exactement les formations rocheuses, leurs proportions et leurs contours. Étendre naturellement le paysage de part et d'autre. Améliorer netteté modérément, exposition, contraste naturel et lisibilité, réduire artefacts JPEG. Restitution photographique fidèle, sans HDR, sans sursaturation, sans texte ajouté ni logo. Garder les sujets entiers dans le cadre, aucune déformation. Élargir par outpainting les abords si nécessaire, ne pas recadrer en coupant le sujet."
+    },
+    {
+      "id": "justice",
+      "original": "justice1.jpeg",
+      "generated": "C:\\Users\\USER\\.codex\\generated_images\\01a276ae-9e48-78d3-b12b-9ca007b14c90\\exec-58482b4d-ce37-424a-9c85-744c3f933c2e.png",
+      "prompt": "Use case: precise-object-edit. Image fournie = cible à retoucher. Photo panoramique pour bannière institutionnelle, format paysage large 16:9. Nature morte de justice avec balance, marteau, livre et drapeau du Mali vert jaune rouge. Préserver les objets et l'ordre des couleurs. Compléter les bords coupés, tous les objets entièrement visibles. Améliorer netteté modérément, exposition, contraste naturel et lisibilité, réduire artefacts JPEG. Restitution photographique fidèle, sans HDR, sans sursaturation, sans texte ajouté ni logo. Garder les sujets entiers dans le cadre, aucune déformation. Élargir par outpainting les abords si nécessaire, ne pas recadrer en coupant le sujet."
+    },
+    {
+      "id": "monument",
+      "original": "monument.jpg.jpeg",
+      "generated": "C:\\Users\\USER\\.codex\\generated_images\\01a276ae-9e48-78d3-b12b-9ca007b14c90\\exec-9b2a6333-4693-42f2-a056-b2edd1831b34.png",
+      "prompt": "Use case: precise-object-edit. Image fournie = cible à retoucher. Photo panoramique pour bannière institutionnelle, format paysage large 16:9. Monument de Bamako. Préserver exactement son architecture et la pointe, le drapeau et les bâtiments existants. Étendre horizontalement surtout ciel et sol, sans inventer de nouveaux monuments. Montrer toute la hauteur du monument avec marge en haut et en bas. Améliorer netteté modérément, exposition, contraste naturel et lisibilité, réduire artefacts JPEG. Restitution photographique fidèle, sans HDR, sans sursaturation, sans texte ajouté ni logo. Garder les sujets entiers dans le cadre, aucune déformation. Élargir par outpainting les abords si nécessaire, ne pas recadrer en coupant le sujet."
+    },
+    {
+      "id": "segou",
+      "original": "segou.jpg.jpeg",
+      "generated": "C:\\Users\\USER\\.codex\\generated_images\\01a276ae-9e48-78d3-b12b-9ca007b14c90\\exec-11e5c424-72b1-49fa-9b6d-a2506660090c.png",
+      "prompt": "Use case: precise-object-edit. Image fournie = cible à retoucher. Photo panoramique pour bannière institutionnelle, format paysage large 16:9. Architecture en terre de Ségou. Supprimer la bordure blanche. Préserver le bâtiment et son inscription existante, compléter les parties tronquées du cadre en continuité discrète. Améliorer netteté modérément, exposition, contraste naturel et lisibilité, réduire artefacts JPEG. Restitution photographique fidèle, sans HDR, sans sursaturation, sans texte ajouté ni logo. Garder les sujets entiers dans le cadre, aucune déformation. Élargir par outpainting les abords si nécessaire, ne pas recadrer en coupant le sujet."
+    }
+  ]
+}

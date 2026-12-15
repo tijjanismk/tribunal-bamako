@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Check, Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { labels, site } from "@/content/site";
 import { documents, pages, type Page } from "@/content/pages";
 import { rccmRates } from "@/content/tarifs";
@@ -9,6 +9,8 @@ import { PageHeader } from "@/components/PageHeader";
 import { TarifsTable } from "@/components/TarifsTable";
 import { AudiencesList } from "@/components/AudiencesList";
 import { ContactForm } from "@/components/ContactForm";
+import { ServiceSections } from "@/components/ServiceSections";
+import { DocumentsAccordion } from "@/components/DocumentsAccordion";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -35,21 +37,7 @@ function Register() {
     <>
       <section>
         <h2>{documents.title}</h2>
-        <div className="doc-grid">
-          {documents.groups.map((g) => (
-            <div key={g.title} className="doc-card">
-              <h3>{g.title}</h3>
-              <ul>
-                {g.items.map((i) => (
-                  <li key={i}>
-                    <Check size={17} />
-                    {i}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <DocumentsAccordion />
         <p>{documents.deposit}</p>
       </section>
       <section>
@@ -122,7 +110,8 @@ export default async function Detail({ params }: Props) {
           </aside>
         )}
         <div className="article">
-          {p.sections.map((s) => (
+          {slug === "services" && <ServiceSections sections={p.sections} />}
+          {slug !== "services" && p.sections.map((s) => (
             <section id={s.id} key={s.id}>
               <h2>{s.title}</h2>
               {s.paragraphs?.map((v) => (

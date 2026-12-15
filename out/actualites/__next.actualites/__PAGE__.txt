@@ -1,0 +1,35 @@
+1:"$Sreact.fragment"
+2:"static/chunks/568-aceb081e0d867e50.js"
+3:"static/chunks/772-9677218bd7995194.js"
+4:"static/chunks/app/layout-c580ff8909d92e26.js"
+5:I[1487,["568","$2","772","$3","177","$4"],"Header"]
+6:I[1133,[],""]
+7:I[4297,[],""]
+8:"static/chunks/625-27a123e2d77ad48a.js"
+9:"static/chunks/app/page-ea0ef94585a1d9d3.js"
+a:I[9568,["568","$2","772","$3","625","$8","974","$9"],""]
+b:I[1091,["568","$2","772","$3","177","$4"],"Footer"]
+12:"$Sreact.suspense"
+13:"static/chunks/app/actualites/page-09a57418b9a9d144.js"
+14:I[9625,["568","$2","772","$3","625","$8","560","$13"],"NewsPage"]
+15:I[1872,[],"OutletBoundary"]
+18:"ViewportBoundary"
+19:I[1872,[],"$18"]
+1a:"MetadataBoundary"
+1b:I[1872,[],"$1a"]
+1c:I[2569,[],"IconMark"]
+:HL["/_next/static/css/e0aa51a94d854402.css","style"]
+d:X
+10:X
+10:C
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$12",null,{"fallback":["$","div",null,{"className":"wrap detail","children":"Chargement des actualités…"}],"children":["$","$L14",null,{}]}],null,["$","$L15",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]]}],"p":"$@17","v":null,"s":"$d"}}]]
+e:[["children",{"s":"actualites","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@f","v":"$10","s":"$d"},"c":"$Q11"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/e0aa51a94d854402.css","precedence":"next"}]],["$","html",null,{"lang":"fr","className":"__variable_40216c __variable_d231f7","children":["$","body",null,{"children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"GovernmentOrganization\",\"name\":\"Tribunal de Commerce de Bamako\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"SE-103 33\",\"addressLocality\":\"Bamako\",\"addressCountry\":\"ML\"},\"telephone\":\"+223 87 64 10 00\",\"email\":\"contact@tcombamako.org\"}"}}],["$","$L5",null,{}],["$","main",null,{"id":"contenu","children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","div",null,{"className":"wrap missing","children":[["$","small",null,{"children":"404"}],["$","h1",null,{"children":"Page introuvable"}],["$","p",null,{"children":"Cette page a peut-être été déplacée."}],["$","$La",null,{"className":"button blue","href":"/","children":"Revenir à l’accueil"}]]}],[]]}]}],["$","$Lb",null,{}]]}]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Actualités – Tribunal de Commerce de Bamako"}],["$","meta","1",{"name":"description","content":"Articles, communiqués et événements de la justice à Bamako."}],["$","meta","2",{"property":"og:title","content":"Tribunal de Commerce de Bamako"}],["$","meta","3",{"property":"og:description","content":"Retrouvez les services du tribunal, préparez vos démarches et consultez le calendrier des audiences."}],["$","meta","4",{"property":"og:site_name","content":"Tribunal de Commerce de Bamako"}],["$","meta","5",{"property":"og:locale","content":"fr_ML"}],["$","meta","6",{"property":"og:image","content":"https://tcom.mylogineo.com/images/bamako_city_6516521.jpg"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","9",{"name":"twitter:title","content":"Tribunal de Commerce de Bamako"}],["$","meta","10",{"name":"twitter:description","content":"Retrouvez les services du tribunal, préparez vos démarches et consultez le calendrier des audiences."}],["$","meta","11",{"name":"twitter:image","content":"https://tcom.mylogineo.com/images/bamako_city_6516521.jpg"}],["$","link","12",{"rel":"icon","href":"/images/logo.png"}],["$","$L1c","13",{}]]}]}],null]}],null]}],"p":"$@1d","v":null,"s":"$d"}},"u":"$@1e","b":"MRz1z9Qai63xEYwg5hXAq"}
+16:null
+d:300
+1e:true
+d:C
+f:"$undefined"
+c:"$undefined"
+1d:"$undefined"
+17:"$undefined"

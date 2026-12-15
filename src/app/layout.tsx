@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { site, home, labels } from "@/content/site";
 import "./globals.css";
+import "./news.css";
 const sans = localFont({
   src: "../fonts/Roboto.woff2",
   weight: "400 700",

@@ -1,0 +1,30 @@
+1:"$Sreact.fragment"
+2:"static/chunks/568-aceb081e0d867e50.js"
+3:"static/chunks/772-9677218bd7995194.js"
+4:"static/chunks/app/layout-c580ff8909d92e26.js"
+5:I[1487,["568","$2","772","$3","177","$4"],"Header"]
+6:I[1133,[],""]
+7:I[4297,[],""]
+8:"static/chunks/625-27a123e2d77ad48a.js"
+9:"static/chunks/app/page-ea0ef94585a1d9d3.js"
+a:I[9568,["568","$2","772","$3","625","$8","974","$9"],""]
+b:I[1091,["568","$2","772","$3","177","$4"],"Footer"]
+f:"$Sreact.suspense"
+10:"static/chunks/app/actualites/page-09a57418b9a9d144.js"
+11:I[9625,["568","$2","772","$3","625","$8","560","$10"],"NewsPage"]
+12:I[1872,[],"OutletBoundary"]
+14:"ViewportBoundary"
+15:I[1872,[],"$14"]
+17:"MetadataBoundary"
+18:I[1872,[],"$17"]
+1a:I[7567,[],"default",1]
+:HL["/_next/static/css/e0aa51a94d854402.css","style"]
+d:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$f",null,{"fallback":["$","div",null,{"className":"wrap detail","children":"Chargement des actualités…"}],"children":["$","$L11",null,{}]}],null,["$","$L12",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}],"p":false,"v":null}}]]
+c:[["children",{"s":"actualites","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$d"},"c":"$Qe"}]]
+0:{"P":null,"c":["","actualites",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/e0aa51a94d854402.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"fr","className":"__variable_40216c __variable_d231f7","children":["$","body",null,{"children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"GovernmentOrganization\",\"name\":\"Tribunal de Commerce de Bamako\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"SE-103 33\",\"addressLocality\":\"Bamako\",\"addressCountry\":\"ML\"},\"telephone\":\"+223 87 64 10 00\",\"email\":\"contact@tcombamako.org\"}"}}],["$","$L5",null,{}],["$","main",null,{"id":"contenu","children":["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"wrap missing","children":[["$","small",null,{"children":"404"}],["$","h1",null,{"children":"Page introuvable"}],["$","p",null,{"children":"Cette page a peut-être été déplacée."}],["$","$La",null,{"className":"button blue","href":"/","children":"Revenir à l’accueil"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$Lb",null,{}]]}]}]]}],"p":false,"v":null},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[null,["$","$L15",null,{"children":"$L16"}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":"$L19"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1a",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"MRz1z9Qai63xEYwg5hXAq"}
+d:C
+16:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1b:I[2569,[],"IconMark"]
+13:null
+19:[["$","title","0",{"children":"Actualités – Tribunal de Commerce de Bamako"}],["$","meta","1",{"name":"description","content":"Articles, communiqués et événements de la justice à Bamako."}],["$","meta","2",{"property":"og:title","content":"Tribunal de Commerce de Bamako"}],["$","meta","3",{"property":"og:description","content":"Retrouvez les services du tribunal, préparez vos démarches et consultez le calendrier des audiences."}],["$","meta","4",{"property":"og:site_name","content":"Tribunal de Commerce de Bamako"}],["$","meta","5",{"property":"og:locale","content":"fr_ML"}],["$","meta","6",{"property":"og:image","content":"https://tcom.mylogineo.com/images/bamako_city_6516521.jpg"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","9",{"name":"twitter:title","content":"Tribunal de Commerce de Bamako"}],["$","meta","10",{"name":"twitter:description","content":"Retrouvez les services du tribunal, préparez vos démarches et consultez le calendrier des audiences."}],["$","meta","11",{"name":"twitter:image","content":"https://tcom.mylogineo.com/images/bamako_city_6516521.jpg"}],["$","link","12",{"rel":"icon","href":"/images/logo.png"}],["$","$L1b","13",{}]]

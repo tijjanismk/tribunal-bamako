@@ -19,6 +19,7 @@ export const site = {
 };
 export const nav = [
   { href: "/", label: "Accueil" },
+  { href: "/actualites", label: "Actualités" },
   { href: "/presentation", label: "Présentation" },
   { href: "/services", label: "Services" },
   { href: "/rccm", label: "RCCM" },
@@ -52,6 +53,7 @@ export const labels = {
   tariff: "Tarif",
   act: "Acte délivré",
   tariffTitle: "Frais des actes délivrés par le Tribunal",
+  tariffIntro: "Consultez les montants des actes et certificats délivrés par le greffe, en francs CFA.",
   contactForm: "Écrire au tribunal",
 };
 export const home = {

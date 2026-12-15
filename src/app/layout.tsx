@@ -7,6 +7,7 @@ import { site, home, labels } from "@/content/site";
 import "./globals.css";
 import "./news.css";
 import "./effects.css";
+import "./textes.css";
 const sans = localFont({
   src: "../fonts/Roboto.woff2",
   weight: "400 700",

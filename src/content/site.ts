@@ -28,6 +28,7 @@ export const nav = [
   { href: "/services", label: "Services" },
   { href: "/rccm", label: "RCCM" },
   { href: "/audiences", label: "Audiences" },
+  { href: "/textes-juridiques", label: "Textes juridiques" },
   { href: "/contact", label: "Contact" },
 ] as const;
 export const labels = {

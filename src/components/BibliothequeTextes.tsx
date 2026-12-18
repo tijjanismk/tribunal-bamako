@@ -41,7 +41,7 @@ export function BibliothequeTextes() {
                 onClick={() => setPreview(preview === t.id ? null : t.id)}><BookOpen size={17} /> {preview === t.id ? "Fermer la lecture" : "Lire le PDF"}</button>
             : <a href={t.pdf} target="_blank" rel="noopener noreferrer"><BookOpen size={17} /> Lire le PDF</a>}
           {t.pdf.startsWith("/")
-            ? <a href={t.pdf} download><Download size={17} /> Télécharger</a>
+            ? <a href={t.pdf} download={t.id + ".pdf"}><Download size={17} /> Télécharger</a>
             : <a href={t.pdf} target="_blank" rel="noopener noreferrer"><Download size={17} /> PDF officiel</a>}
           <a href={t.source} target="_blank" rel="noopener noreferrer" aria-label={"Source officielle : " + t.title}><ExternalLink size={16} /> Source</a>
         </div>

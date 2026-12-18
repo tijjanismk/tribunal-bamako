@@ -14,6 +14,7 @@ import {
   Landmark, UsersRound, Scale, FolderOpen, BriefcaseBusiness, BookOpen, ListChecks, ReceiptText,
 } from "lucide-react";
 import { site, nav, labels } from "@/content/site";
+import { isAdminPath } from "./AdminAware";
 import { HeaderDropdown } from "./HeaderDropdown";
 
 const dropdowns = [
@@ -44,6 +45,9 @@ export function Header() {
     document.addEventListener("pointerdown", closeOutside);
     return () => document.removeEventListener("pointerdown", closeOutside);
   }, []);
+  // Pas d'en-tête du site dans l'espace administrateurs (/keystatic).
+  // Après tous les hooks : React exige qu'ils soient appelés à chaque rendu.
+  if (isAdminPath(path)) return null;
   return (
     <header
       ref={header}

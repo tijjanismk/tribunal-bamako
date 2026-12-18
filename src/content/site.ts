@@ -1,13 +1,16 @@
+import coordonnees from "./donnees/coordonnees.json";
+
+// Adresse, téléphone et horaires : gérés dans /keystatic (Coordonnées).
 export const site = {
   name: "Tribunal de Commerce de Bamako",
   brand: "Tribunal de Commerce",
   city: "Bamako, Mali",
   republic: "République du Mali",
-  phone: "+223 87 64 10 00",
-  tel: "tel:+22387641000",
+  phone: coordonnees.phone,
+  tel: "tel:" + coordonnees.phone.replace(/[^\d+]/g, ""),
   email: "contact@tcombamako.org",
-  address: "SE-103 33, Bamako, Mali",
-  hours: "7 h 30 – 16 h 00",
+  address: coordonnees.address,
+  hours: coordonnees.hours,
   portal: "https://requetes.tcombamako.org",
   // Passer à true à l’ouverture du portail : le bouton « Espace usagers »
   // renverra alors vers l’adresse ci-dessus au lieu de la page d’attente.

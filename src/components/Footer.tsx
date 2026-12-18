@@ -1,14 +1,15 @@
-"use client";
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone, Mail, ChevronRight, CalendarDays } from "lucide-react";
 import { site, nav, labels } from "@/content/site";
-import { newsDate, useNews } from "@/lib/news";
+import { newsDate } from "@/lib/news";
+import { getPublishedNews } from "@/lib/news-reader";
+import { HiddenInAdmin } from "./AdminAware";
 
-export function Footer() {
-  const latest = useNews().filter(item => item.published)
-    .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+export async function Footer() {
+  const latest = (await getPublishedNews()).slice(0, 3);
   return (
+    <HiddenInAdmin>
     <footer className="institutional-footer">
       <div className="wrap footer-grid">
         <section className="footer-identity">
@@ -51,5 +52,6 @@ export function Footer() {
         <div className="wrap">© {new Date().getUTCFullYear()} · {site.name}</div>
       </div>
     </footer>
+    </HiddenInAdmin>
   );
 }

@@ -1,3 +1,5 @@
+import donnees from "./donnees/audiences.json";
+
 export type Audience = {
   date: string;
   heure: string;
@@ -6,7 +8,12 @@ export type Audience = {
   nature: string;
   observations?: string;
 };
-export const audiences: Audience[] = [];
+// Audiences publiées : gérées dans /keystatic (Calendrier des audiences).
+const publiees: { audiences: Audience[] } = donnees;
+export const audiences: Audience[] = publiees.audiences.map((a) => ({
+  ...a,
+  observations: a.observations || undefined,
+}));
 // EXEMPLE — à remplacer. Ces six entrées sont réservées à la démonstration.
 export const exemples: Audience[] = [
   {

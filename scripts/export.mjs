@@ -3,6 +3,11 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 const root = process.cwd();
 const stage = path.join(root, ".static-project");
+// Sans serveur : ni API (dont /api/keystatic) ni admin Keystatic.
+const excluded = [
+  path.join(root, "src", "app", "api"),
+  path.join(root, "src", "app", "keystatic"),
+];
 mkdirSync(stage, { recursive: true });
 for (const name of [
   "src",
@@ -11,13 +16,14 @@ for (const name of [
   "tsconfig.json",
   "next.config.mjs",
   "postcss.config.mjs",
+  // Lu au build par src/lib/news-reader.ts.
+  "keystatic.config.ts",
 ]) {
   const target = path.join(stage, name);
   rmSync(target, { recursive: true, force: true });
   cpSync(name, target, {
     recursive: true,
-    filter: (source) =>
-      path.resolve(source) !== path.join(root, "src", "app", "api"),
+    filter: (source) => !excluded.includes(path.resolve(source)),
   });
 }
 const result = spawnSync(

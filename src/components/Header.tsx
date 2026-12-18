@@ -13,10 +13,12 @@ import {
   UserRound,
 } from "lucide-react";
 import { site, nav, labels } from "@/content/site";
+import { isAdminPath } from "./AdminAware";
 
 export function Header() {
   const path = usePathname().replace(/\/$/, "") || "/";
   const [open, setOpen] = useState(false);
+  if (isAdminPath(path)) return null;
   return (
     <header
       onKeyDown={(e) => {

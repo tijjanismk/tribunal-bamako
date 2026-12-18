@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function Register() {
   return (
     <>
-      <section>
+      <section id="pieces-a-fournir">
         <h2>{documents.title}</h2>
         <DocumentsAccordion />
         <p>{documents.deposit}</p>

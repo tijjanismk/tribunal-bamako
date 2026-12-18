@@ -12,6 +12,7 @@ import { getTarifGroups } from "@/lib/content";
 import { TarifsGroups } from "@/components/TarifsGroups";
 import { LatestNews } from "@/components/News";
 import { HeroCarousel } from "@/components/HeroCarousel";
+import { TribunalStatistics } from "@/components/TribunalStatistics";
 const icons = [BookOpen, CalendarDays, Files];
 export default function Home() {
   return (
@@ -83,6 +84,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <TribunalStatistics />
     </>
   );
 }

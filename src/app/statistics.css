@@ -1,0 +1,34 @@
+.tribunal-statistics {
+  position: relative;
+  padding: 64px 0 32px;
+  color: var(--navy);
+  background: #fff;
+  border-top: 3px solid #8ac7f2;
+}
+.statistics-heading { text-align: center; max-width: 780px; margin: 0 auto 38px; }
+.statistics-eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #276497; font-size: .78rem; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 16px; }
+.statistics-heading h2 { color: var(--navy); text-wrap: balance; }
+.statistics-heading h2 span { color: #276497; }
+.statistics-heading p { color: #536272; margin-top: 16px; }
+.statistics-period { display: inline-block; margin-top: 18px; border: 1px solid #c4daec; border-radius: 30px; padding: 4px 14px; color: #276497; background: #ffffffb3; font-size: .85rem; }
+.statistics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
+.statistics-item { padding: 16px 24px 26px; text-align: center; }
+.statistics-item + .statistics-item { border-left: 1px solid #c4daec; }
+.statistics-item dt { display: flex; align-items: center; flex-direction: column; gap: 18px; font-weight: 500; font-size: .94rem; }
+.statistics-icon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 16px; background: #ffffffb3; border: 1px solid #c4daec; color: #276497; }
+.statistics-item dd { margin: 14px 0 0; }
+.statistics-value { display: block; font-size: clamp(2.3rem, 4vw, 3.4rem); font-weight: 700; line-height: 1.2; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.statistics-pending { display: block; color: #536272; margin-top: 7px; font-size: .8rem; }
+.statistics-note { border-top: 1px solid #c4daec; margin-top: 22px; padding-top: 22px; text-align: center; color: #536272; font-size: .82rem; }
+@media (max-width: 900px) {
+  .statistics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .statistics-item:nth-child(3) { border-left: 0; }
+  .statistics-item:nth-child(n+3) { border-top: 1px solid #c4daec; padding-top: 26px; }
+}
+@media (max-width: 480px) {
+  .tribunal-statistics { padding-top: 42px; }
+  .statistics-heading { margin-bottom: 24px; }
+  .statistics-item { padding-inline: 12px; }
+  .statistics-item dt { font-size: .84rem; min-height: 116px; }
+  .statistics-icon { width: 50px; height: 50px; border-radius: 12px; }
+}

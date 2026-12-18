@@ -8,6 +8,8 @@ import "./globals.css";
 import "./news.css";
 import "./effects.css";
 import "./textes.css";
+import "./navigation.css";
+import "./statistics.css";
 const sans = localFont({
   src: "../fonts/Roboto.woff2",
   weight: "400 700",

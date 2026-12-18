@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -11,18 +11,46 @@ import {
   Phone,
   CalendarDays,
   UserRound,
+  Landmark, UsersRound, Scale, FolderOpen, BriefcaseBusiness, BookOpen, ListChecks, ReceiptText,
 } from "lucide-react";
 import { site, nav, labels } from "@/content/site";
+import { HeaderDropdown } from "./HeaderDropdown";
+
+const dropdowns = [
+  { id: "tribunal-menu", label: "Le Tribunal", paths: ["/presentation"], items: [
+    { href: "/presentation", label: "Présentation", Icon: Landmark },
+    { href: "/presentation#composition", label: "Composition du tribunal", Icon: UsersRound },
+    { href: "/presentation#president", label: "Le président", Icon: Scale },
+    { href: "/presentation#greffe", label: "Le greffe", Icon: FolderOpen },
+  ] },
+  { id: "demarches-menu", label: "Démarches", paths: ["/services", "/rccm"], items: [
+    { href: "/services", label: "Services du tribunal", Icon: BriefcaseBusiness },
+    { href: "/rccm", label: "Registre de commerce", Icon: BookOpen },
+    { href: "/rccm#pieces-a-fournir", label: "Pièces à fournir", Icon: ListChecks },
+    { href: "/#tarifs", label: "Frais des actes", Icon: ReceiptText },
+  ] },
+];
 
 export function Header() {
   const path = usePathname().replace(/\/$/, "") || "/";
   const [open, setOpen] = useState(false);
+  const [dropdown, setDropdown] = useState<string | null>(null);
+  const header = useRef<HTMLElement>(null);
+  function closeNavigation() { setOpen(false); setDropdown(null); }
+  useEffect(() => {
+    function closeOutside(event: PointerEvent) {
+      if (!header.current?.contains(event.target as Node)) { setOpen(false); setDropdown(null); }
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, []);
   return (
     <header
+      ref={header}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
-          setOpen(false);
-          document.getElementById("menu-trigger")?.focus();
+          closeNavigation();
+          if (open) document.getElementById("menu-trigger")?.focus();
         }
       }}
     >
@@ -54,7 +82,7 @@ export function Header() {
         </div>
       </div>
       <div className="wrap navrow">
-        <Link className="brand" href="/" onClick={() => setOpen(false)}>
+        <Link className="brand" href="/" onClick={closeNavigation}>
           <Image
             width={56}
             height={56}
@@ -69,7 +97,7 @@ export function Header() {
         <button
           id="menu-trigger"
           className="burger"
-          onClick={() => setOpen(!open)}
+          onClick={() => { setOpen(!open); setDropdown(null); }}
           aria-label={labels.menu}
           aria-expanded={open}
           aria-controls="navigation"
@@ -81,16 +109,23 @@ export function Header() {
           aria-label={labels.nav}
           className={open ? "open" : ""}
         >
-          {nav.map((n) => (
+          {nav.slice(0, 2).map((n) => (
             <Link
               key={n.href}
-              onClick={() => setOpen(false)}
+              onClick={closeNavigation}
               href={n.href}
               aria-current={path === n.href ? "page" : undefined}
             >
               {n.label}
             </Link>
           ))}
+          {dropdowns.map(group => <HeaderDropdown key={group.id} {...group}
+            active={group.paths.includes(path)} expanded={dropdown === group.id}
+            onOpen={() => setDropdown(group.id)} onClose={() => setDropdown(value => value === group.id ? null : value)}
+            onNavigate={closeNavigation} />)}
+          {nav.filter(n => ["/audiences", "/textes-juridiques", "/contact"].includes(n.href)).map(n =>
+            <Link key={n.href} href={n.href} onClick={closeNavigation} aria-current={path === n.href ? "page" : undefined}>{n.label}</Link>
+          )}
           {site.portalOpen ? (
             <a
               className="portal"
@@ -106,7 +141,7 @@ export function Header() {
             <Link
               className="portal"
               href={site.portalSoon}
-              onClick={() => setOpen(false)}
+              onClick={closeNavigation}
               title={labels.soon}
             >
               <UserRound size={17} />

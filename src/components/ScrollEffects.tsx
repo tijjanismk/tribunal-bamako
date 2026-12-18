@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 // Blocs qui apparaissent en fondu à leur entrée à l’écran.
 const targets = [
   ".president",
+  ".statistics-item",
   ".quick-card",
   ".latest",
   ".fee-groups .fee-group",
